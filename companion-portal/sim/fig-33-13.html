@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figure 33.13 — ILS Z RWY 27 — EX-33D | Meridian Aviation Books</title><style>
+:root{color-scheme:light;--bg:#F6F1E3;--card:#fff;--ink:#1E242B;--muted:#536271;--line:#9c9586;--accent:#8C6239;--mag:#B8336A;--blue:#4A7C9B;--soft:#eee8d9;--ok:#27634a}html.night{color-scheme:dark;--bg:#0F1419;--card:#182028;--ink:#F2F1ED;--muted:#B8C9D8;--line:#607487;--accent:#E4B66D;--mag:#E477A6;--blue:#72B8D3;--soft:#24313d;--ok:#a8d5b7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1060px;padding:clamp(16px,4vw,42px);margin:auto}header{border-block:5px double var(--line);padding:18px 0 22px}.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}.mono{font:700 12px/1.6 'Courier New',monospace;letter-spacing:1px;color:var(--accent)}h1{font-size:clamp(26px,4vw,42px);line-height:1.13;margin:18px 0 8px}h2{font-size:20px;margin:0 0 10px}p{margin:8px 0}.muted,footer{color:var(--muted)}button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:10px 14px;min-height:44px;border-radius:4px}button{cursor:pointer}a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mag);outline-offset:3px}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}.metric{border:3px double var(--line);background:var(--card);padding:14px}.metric b{display:block;font:700 clamp(24px,4vw,34px)/1.3 'Courier New',monospace}.metric small{color:var(--muted)}.notice{border-left:4px solid var(--mag);background:var(--soft);padding:14px 18px;margin:20px 0}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}.controls input{flex:1;min-width:200px}.section{margin:22px 0}.fig{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);display:block;padding:12px 15px;margin:9px 0;text-decoration:none;color:var(--ink);border-radius:3px}.fig.available{border-left-color:var(--mag)}.fig:hover{outline:1px solid var(--blue)}.fig-head{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}.status{font-size:12px;color:var(--muted)}.available .status{color:var(--ok)}.title{font-weight:650;margin-top:3px}.panel{background:var(--card);border:3px double var(--line);padding:24px;margin:24px 0}footer{border-top:1px solid var(--line);padding-top:16px;margin-top:36px;font-size:13px}@media(max-width:450px){.summary{gap:5px}.metric{padding:8px}.metric small{font-size:12px}.controls>*{width:100%}}[hidden]{display:none!important}</style></head><body><main><header><div class="top"><div class="mono">MERIDIAN AVIATION BOOKS // COMPANION PORTAL</div><button type="button" id="theme" aria-pressed="false">Night cockpit</button></div><h1>Figure 33.13 — ILS Z RWY 27 — EX-33D</h1><p class="muted">The Pilot’s Revision Manual · ATPL Essentials</p></header><section class="panel">
+<p><strong>Fictional chart-reading exercise.</strong> DME required. Circling not authorised.</p>
+<p>Final approach course 270° · Glideslope 3.00° · Threshold elevation 500 ft · Threshold crossing height 50 ft.</p>
+<label for="distance">Distance to threshold <output id="dist"></output></label>
+<input id="distance" type="range" min="0" max="61" value="61" style="width:100%">
+<svg viewBox="0 0 580 280" style="width:100%;max-height:360px;display:block" role="img" aria-label="Glidepath profile with final approach point and decision altitude">
+<path d="M 55 238 H 525 M 55 238 V 36" stroke="currentColor" fill="none"/>
+<path d="M 55 234 L 525 48" stroke="#bf7520" stroke-width="4" fill="none"/>
+<path d="M 55 215 H 525" stroke="currentColor" stroke-dasharray="5 5"/>
+<g fill="currentColor" font-size="17">
+<text x="55" y="268">Threshold</text><text x="525" y="32" text-anchor="end">FAP · 6.1 NM</text>
+<text x="515" y="207" text-anchor="end">DA · 750 ft AMSL</text>
+</g><circle id="profile-marker" cx="525" cy="48" r="7" fill="#bf7520"/>
+</svg>
+<p id="altitude" role="status"></p>
+<p class="muted">The chart rounds the final approach point to 2,500 ft at 6.1 NM. The geometric calculation uses the exact slider distance and a constant 3° path.</p>
+</section>
+<section class="panel">
+<h2>Read the minima</h2>
+<p>The chart lists OCA/H 710/210 ft and assumes applicable DA/H 750/250 ft.</p>
+<label for="minimum">Which altitude applies to the illustrated decision?</label>
+<select id="minimum"><option value="">Choose an altitude</option><option value="710">710 ft AMSL</option><option value="750">750 ft AMSL</option></select>
+<button id="check-minimum" type="button">Check</button>
+<p id="feedback" role="status"></p>
+</section>
+<p><a href="flight-training-library.html">Companion portal</a> · <a href="fig-08-03.html">ILS signal and needle trainer</a> &middot; <a href="fig-33-14.html">Compare MDA and MAPt</a></p><footer>Educational simulation only — Meridian Aviation Books. Not for operational navigation.</footer></main><script>const root=document.documentElement, btn=document.getElementById('theme');function paint(){btn.textContent=root.classList.contains('night')?'Day cockpit':'Night cockpit';btn.setAttribute('aria-pressed',String(root.classList.contains('night')))}try{if(localStorage.getItem('meridianTheme')==='night')root.classList.add('night')}catch(e){}paint();btn.addEventListener('click',()=>{root.classList.toggle('night');try{localStorage.setItem('meridianTheme',root.classList.contains('night')?'night':'day')}catch(e){}paint()});</script><script>'use strict';
+
+const thresholdElevation = 500;
+const thresholdCrossingHeight = 50;
+const feetPerNauticalMile = 6076.115;
+const feetPerMileOnPath = feetPerNauticalMile * Math.tan(3 * Math.PI / 180);
+const el = id => document.getElementById(id);
+const distanceControl = el('distance');
+const marker = el('profile-marker');
+
+function updateProfile() {
+    const distance = Number(distanceControl.value) / 10;
+    const fraction = distance / 6.1;
+    const height = thresholdCrossingHeight + distance * feetPerMileOnPath;
+    const altitude = thresholdElevation + height;
+    marker.setAttribute('cx', 55 + 470 * fraction);
+    marker.setAttribute('cy', 234 - 186 * fraction);
+    el('dist').textContent = distance.toFixed(1) + ' NM';
+    el('altitude').textContent = 'Nominal path: ' + Math.round(altitude).toLocaleString('en-US')
+        + ' ft AMSL | ' + Math.round(height).toLocaleString('en-US') + ' ft above threshold.';
+}
+
+distanceControl.addEventListener('input', updateProfile);
+el('minimum').addEventListener('change', () => { el('feedback').textContent = ''; });
+el('check-minimum').addEventListener('click', () => {
+    const choice = el('minimum').value;
+    el('feedback').textContent = choice === '750'
+        ? 'Correct. The assumed applicable DA is 750 ft AMSL, corresponding to 250 ft above the threshold.'
+        : choice === '710'
+            ? '710 ft is the example OCA. Use the assumed applicable DA of 750 ft for this exercise.'
+            : 'Select an altitude first.';
+});
+updateProfile();
+</script></body></html>

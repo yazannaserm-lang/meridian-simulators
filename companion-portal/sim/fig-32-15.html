@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figure 32.15 — Distance-defined holding | Meridian Aviation Books</title><style>
+:root{color-scheme:light;--bg:#F6F1E3;--card:#fff;--ink:#1E242B;--muted:#536271;--line:#9c9586;--accent:#8C6239;--mag:#B8336A;--blue:#4A7C9B;--soft:#eee8d9;--ok:#27634a}html.night{color-scheme:dark;--bg:#0F1419;--card:#182028;--ink:#F2F1ED;--muted:#B8C9D8;--line:#607487;--accent:#E4B66D;--mag:#E477A6;--blue:#72B8D3;--soft:#24313d;--ok:#a8d5b7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1060px;padding:clamp(16px,4vw,42px);margin:auto}header{border-block:5px double var(--line);padding:18px 0 22px}.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}.mono{font:700 12px/1.6 'Courier New',monospace;letter-spacing:1px;color:var(--accent)}h1{font-size:clamp(26px,4vw,42px);line-height:1.13;margin:18px 0 8px}h2{font-size:20px;margin:0 0 10px}p{margin:8px 0}.muted,footer{color:var(--muted)}button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:10px 14px;min-height:44px;border-radius:4px}button{cursor:pointer}a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mag);outline-offset:3px}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}.metric{border:3px double var(--line);background:var(--card);padding:14px}.metric b{display:block;font:700 clamp(24px,4vw,34px)/1.3 'Courier New',monospace}.metric small{color:var(--muted)}.notice{border-left:4px solid var(--mag);background:var(--soft);padding:14px 18px;margin:20px 0}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}.controls input{flex:1;min-width:200px}.section{margin:22px 0}.fig{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);display:block;padding:12px 15px;margin:9px 0;text-decoration:none;color:var(--ink);border-radius:3px}.fig.available{border-left-color:var(--mag)}.fig:hover{outline:1px solid var(--blue)}.fig-head{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}.status{font-size:12px;color:var(--muted)}.available .status{color:var(--ok)}.title{font-weight:650;margin-top:3px}.panel{background:var(--card);border:3px double var(--line);padding:24px;margin:24px 0}footer{border-top:1px solid var(--line);padding-top:16px;margin-top:36px;font-size:13px}@media(max-width:450px){.summary{gap:5px}.metric{padding:8px}.metric small{font-size:12px}.controls>*{width:100%}}[hidden]{display:none!important}label{display:block;margin-top:12px}input[type=range]{width:100%;accent-color:#db8b26}output{font-weight:bold;margin-left:8px}svg{display:block;width:100%;max-height:350px}svg text{fill:currentColor;font-size:16px}select{max-width:100%;font:inherit}</style></head><body data-exercise="distance"><main><header><div class="top"><div class="mono">MERIDIAN AVIATION BOOKS // COMPANION PORTAL</div><button type="button" id="theme" aria-pressed="false">Night cockpit</button></div><h1>Figure 32.15 — Distance-defined holding</h1><p class="muted">The Pilot’s Revision Manual · ATPL Essentials</p></header><p><a href="flight-training-library.html">Companion portal</a> · <a href="fig-32-10.html">Entry trainer</a> · <a href="fig-32-14.html">Wind</a> · <a href="fig-32-15.html">Distance</a></p><section class="panel" id="exercise"><h2>Station DME and waypoint distance</h2><p>Switch the inbound direction and compare the station DME at the outbound turn reference.</p><label for="fix">Holding fix DME <output id="fix-value"></output></label><input id="fix" type="range" min="2" max="30" value="10"><label for="leg">Specified distance <output id="leg-value"></output></label><input id="leg" type="range" min="1" max="12" value="5"><label for="direction">Inbound relative to the station</label><select id="direction"><option value="toward">Toward station</option><option value="away">Away from station</option></select>
+    <svg id="diagram" viewBox="0 0 600 270" role="img" aria-label="Station DME and waypoint distance"></svg>
+    <p class="muted">Centerline schematic for the conventional DME example.</p><p id="result" aria-live="polite"></p>
+    <p class="muted">The diagram uses an idealized centerline and omits slant range and lateral offset. The waypoint example illustrates along-track distance from the fix. Actual avionics may implement distance-coded holding differently.</p><p><a href="https://www.faa.gov/air_traffic/publications/aim_html/chap5_section_3.html">FAA AIM §5-3-8 — Holding</a></p></section><footer>Educational simulation only — Meridian Aviation Books. Not for operational navigation.</footer></main><script>const root=document.documentElement, btn=document.getElementById('theme');function paint(){btn.textContent=root.classList.contains('night')?'Day cockpit':'Night cockpit';btn.setAttribute('aria-pressed',String(root.classList.contains('night')))}try{if(localStorage.getItem('meridianTheme')==='night')root.classList.add('night')}catch(e){}paint();btn.addEventListener('click',()=>{root.classList.toggle('night');try{localStorage.setItem('meridianTheme',root.classList.contains('night')?'night':'day')}catch(e){}paint()});</script><script>'use strict';
+
+const rad = degrees => degrees * Math.PI / 180;
+const format = value => value.toFixed(1);
+const field = id => document.getElementById(id);
+
+function windCircuit(airspeed, from, speed, side) {
+    const points = [[0, 0]];
+    const windX = -speed * Math.sin(rad(from));
+    const windY = speed * Math.cos(rad(from));
+    const legs = [[0, 3 * side, 60], [180 * side, 0, 60],
+                  [180 * side, 3 * side, 60], [360 * side, 0, 60]];
+    for (const [start, rate, duration] of legs) {
+        for (let second = 0; second < duration; second++) {
+            const heading = rad(start + rate * (second + 0.5));
+            const [x, y] = points.at(-1);
+            points.push([x + (airspeed * Math.sin(heading) + windX) / 3600,
+                         y + (-airspeed * Math.cos(heading) + windY) / 3600]);
+        }
+    }
+    return points;
+}
+
+function distanceScenario(fix, leg, direction) {
+    if (direction === 'away' && leg >= fix) return null;
+    return direction === 'toward' ? fix + leg : fix - leg;
+}
+
+function drawWind() {
+    const speed = +field('speed').value;
+    const from = +field('from').value;
+    const airspeed = +field('tas').value;
+    const side = +field('turn').value;
+    const calm = windCircuit(airspeed, 0, 0, side);
+    const drift = windCircuit(airspeed, from, speed, side);
+    const points = [...calm, ...drift];
+    const minX = Math.min(...points.map(p => p[0]));
+    const maxX = Math.max(...points.map(p => p[0]));
+    const minY = Math.min(...points.map(p => p[1]));
+    const maxY = Math.max(...points.map(p => p[1]));
+    const scale = Math.min(470 / Math.max(1, maxX - minX), 240 / Math.max(1, maxY - minY));
+    const plot = ([x, y]) => [300 + (x - (minX + maxX) / 2) * scale,
+                              155 + (y - (minY + maxY) / 2) * scale];
+    const trace = pts => pts.map(p => plot(p).map(format).join(',')).join(' ');
+    const dot = (p, label, color) => {
+        const [x, y] = plot(p);
+        return `<circle cx="${x}" cy="${y}" r="5" fill="${color}"/><text x="${x + 8}" y="${y - 9}">${label}</text>`;
+    };
+    field('diagram').innerHTML = `
+        <polyline points="${trace(calm)}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+        <polyline points="${trace(drift)}" fill="none" stroke="#db8b26" stroke-width="4"/>
+        ${dot(calm[0], 'Fix', 'currentColor')}
+        ${speed ? dot(drift.at(-1), 'Finish', '#db8b26') : ''}
+        <text x="24" y="28">N ↑</text>`;
+    const [x, y] = drift.at(-1);
+    const inbound = airspeed - speed * Math.cos(rad(from));
+    const outbound = airspeed + speed * Math.cos(rad(from));
+    field('result').textContent = `After four minutes: ${format(Math.hypot(x, y))} NM from the fix. Along-course components: ${format(inbound)} kt inbound and ${format(outbound)} kt outbound.`;
+    for (const id of ['tas', 'speed', 'from']) {
+        field(id + '-value').textContent = field(id).value + (id === 'from' ? '° true' : ' kt');
+    }
+}
+
+function drawDistance() {
+    const fix = +field('fix').value;
+    const leg = +field('leg').value;
+    const direction = field('direction').value;
+    const end = distanceScenario(fix, leg, direction);
+    field('fix-value').textContent = fix + ' NM';
+    field('leg-value').textContent = leg + ' NM';
+    if (end === null) {
+        field('diagram').innerHTML = '';
+        field('result').textContent = 'Choose a shorter leg or move the fix farther from the station. This example requires both DME points on the same side of the station.';
+        return;
+    }
+    const scale = 435 / Math.max(fix, end);
+    const fixX = 70 + scale * fix;
+    const endX = 70 + scale * end;
+    const arrow = direction === 'toward' ? '←' : '→';
+    field('diagram').innerHTML = `
+        <line x1="70" x2="510" y1="145" y2="145" stroke="currentColor" stroke-dasharray="5 4"/>
+        <line x1="${fixX}" x2="${endX}" y1="145" y2="145" stroke="#db8b26" stroke-width="5"/>
+        <circle cx="70" cy="145" r="6" fill="currentColor"/>
+        <circle cx="${fixX}" cy="145" r="6" fill="currentColor"/>
+        <circle cx="${endX}" cy="145" r="6" fill="#db8b26"/>
+        <text x="70" y="186" text-anchor="middle">DME station</text>
+        <text x="${fixX}" y="120" text-anchor="middle">Fix · ${fix} NM</text>
+        <text x="${endX}" y="219" text-anchor="middle">Turn reference · ${end} NM</text>
+        <text x="300" y="68" text-anchor="middle">Inbound ${arrow}</text>`;
+    field('result').textContent = `Station-referenced DME: ${fix} ${direction === 'toward' ? '+' : '−'} ${leg} = ${end} NM. In the separate waypoint example, the outbound limit is ${leg} NM along track from the holding waypoint.`;
+}
+
+if (typeof document !== 'undefined') {
+    const draw = document.body.dataset.exercise === 'wind' ? drawWind : drawDistance;
+    field('exercise').addEventListener('input', draw);
+    draw();
+}
+</script></body></html>

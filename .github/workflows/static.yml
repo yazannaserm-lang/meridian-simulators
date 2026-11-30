@@ -1,4 +1,4 @@
-name: Publish Meridian simulators
+name: Publish simulator pages
 on:
   push:
     branches: [main]
@@ -12,19 +12,35 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+      url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - name: Extract simulator site
+      - name: Verify public file allowlist
+        shell: python
         run: |
-          unzip -q Meridian_Private_Beta_Offline.zip -d site
-          test -f site/index.html
+          import pathlib, re, subprocess
+          allowed = re.compile(r'(?:\.gitignore|\.github/workflows/static\.yml|companion-portal/(?:index\.html|sim/[a-z0-9-]+\.html))')
+          files = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          for name in filter(None, files):
+              if not allowed.fullmatch(name) or pathlib.Path(name).is_symlink():
+                  raise SystemExit(f'Unexpected public file: {name}')
+      - uses: actions/configure-pages@v5
+      - name: Assemble the public site
+        shell: bash
+        run: |
+          mkdir -p site/sim
+          cp companion-portal/index.html site/index.html
+          cp companion-portal/sim/*.html site/sim/
+          for file in site/sim/fig-*.html; do
+            name=$(basename "$file")
+            echo "<!doctype html><html lang='en'><meta charset='utf-8'><meta http-equiv='refresh' content='0;url=sim/$name'><title>Simulator moved</title><a href='sim/$name'>Open simulator</a></html>" > "site/$name"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - uses: actions/deploy-pages@v4
-        id: deployment
+        id: publish
+

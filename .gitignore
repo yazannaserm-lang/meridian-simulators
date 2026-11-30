@@ -1,0 +1,23 @@
+# The public repository tracks only its publishing control files and simulator pages.
+*
+!/.gitignore
+!/.github/
+!/.github/workflows/
+!/.github/workflows/static.yml
+!/companion-portal/
+!/companion-portal/index.html
+!/companion-portal/sim/
+!/companion-portal/sim/*.html
+
+# Local-only publishing sources, exports and working files.
+/manuscript/
+/dist/
+/outputs/
+/work/
+*.[Ee][Pp][Uu][Bb]
+*.[Pp][Dd][Ff]
+*.[Xx][Hh][Tt][Mm][Ll]
+*.[Mm][Dd]
+*.svg
+*.zip
+
